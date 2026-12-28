@@ -1,0 +1,44 @@
+name: ci
+
+on:
+    push:
+        branches: [ main ]
+    pull_request:
+        branches: [ main ]
+
+permissions:
+    contents: read
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+
+            - name: Set up Go
+              uses: actions/setup-go@v7
+              with:
+                  go-version-file: go.mod # one source of truth for the Go version
+
+            - name: test
+              run: make test
+
+            - name: Build
+              run: make build VERSION=ci
+
+            - name: Check the version was set
+              run: ./bin/tracewell version | grep "tracewell ci "
+    lint:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+
+            - name: Set up Go
+              uses: actions/setup-go@v7
+              with:
+                  go-version-file: go.mod # one source of truth for the Go version
+
+            - name: Lint
+              uses: golangci/golangci-lint-action@v10
+              with:
+                  version: v2.15
