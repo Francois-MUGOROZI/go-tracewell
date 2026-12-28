@@ -18,7 +18,7 @@ jobs:
             - name: Set up Go
               uses: actions/setup-go@v7
               with:
-                  go-version: go.mod # one source of truth for the Go version
+                  go-version-file: go.mod # one source of truth for the Go version
 
             - name: test
               run: make test
@@ -36,12 +36,9 @@ jobs:
             - name: Set up Go
               uses: actions/setup-go@v7
               with:
-                  go-version: go.mod # one source of truth for the Go version
+                  go-version-file: go.mod # one source of truth for the Go version
 
-            - name: Set up golangci-lint
+            - name: Lint
               uses: golangci/golangci-lint-action@v10
               with:
                   version: v2.15
-
-            - name: Lint
-              run: make lint
